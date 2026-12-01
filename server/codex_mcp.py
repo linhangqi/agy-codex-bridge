@@ -183,7 +183,10 @@ def handle_tool_call(name: str, args: dict[str, Any]) -> dict[str, Any]:
         return _format_tool_result(rc, sid, text, err)
 
     if name == "codex_resume":
-        cmd = [CODEX_BIN, "exec", "resume", "--json", args["session_id"], args["prompt"]]
+        cmd = [CODEX_BIN, "exec", "resume", "--json"]
+        if args.get("skip_git_repo_check", True):
+            cmd.append("--skip-git-repo-check")
+        cmd.extend([args["session_id"], args["prompt"]])
         rc, sid, text, err = _run_codex_jsonl(cmd, cwd)
         return _format_tool_result(rc, sid or args["session_id"], text, err)
 
