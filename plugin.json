@@ -1,0 +1,12 @@
+{
+  "name": "codex-bridge",
+  "displayName": "Codex Bridge",
+  "description": "Use local OpenAI Codex CLI inside Antigravity via MCP tools for quick tasks or a dedicated subagent for heavy, high-control coding and image-generation workflows.",
+  "version": "1.0.0",
+  "author": "linhangqi",
+  "suggestedPrompts": [
+    "Ask Codex to review my uncommitted changes",
+    "Delegate refactoring this module to the Codex subagent",
+    "Have Codex orchestrate a high-control image generation script"
+  ]
+}
