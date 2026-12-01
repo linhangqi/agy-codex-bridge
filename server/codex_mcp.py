@@ -119,6 +119,7 @@ def _run_codex_jsonl(cmd: list[str], cwd: str | None) -> tuple[int, str | None, 
     proc = subprocess.run(
         cmd,
         cwd=cwd or None,
+        stdin=subprocess.DEVNULL,
         capture_output=True,
         text=True,
         timeout=600,
@@ -206,7 +207,10 @@ def send_response(msg: dict[str, Any]) -> None:
 
 
 def main() -> None:
-    for line in sys.stdin:
+    while True:
+        line = sys.stdin.readline()
+        if not line:
+            break
         line = line.strip()
         if not line:
             continue
